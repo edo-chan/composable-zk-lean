@@ -1,0 +1,12 @@
+{
+  "name": "composable-zk-lean",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=22.12"},
+  "scripts": {
+    "build": "bash compose/verifier/build.sh",
+    "test": "cd compose/site && node --test test/*.test.js",
+    "lemma": "node compose/site/public/lemma.mjs"
+  }
+}

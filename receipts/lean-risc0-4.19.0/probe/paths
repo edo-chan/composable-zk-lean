@@ -1,0 +1,9 @@
+export PATH=$T/rz:$T/riscv32im-osx-arm64/bin:$PATH
+export CXX=riscv32-unknown-elf-g++
+export CC=riscv32-unknown-elf-gcc
+export NM=riscv32-unknown-elf-nm
+export AR=riscv32-unknown-elf-ar
+export CARGO_TARGET_DIR=$T/cache
+export RUSTUP_TOOLCHAIN=stable
+export COMMON="-march=rv32im -mabi=ilp32 -Os -ffunction-sections -fdata-sections -fno-threadsafe-statics -DNDEBUG -DLEAN_EXPORTING -Iinc -Ilean4/src -Ilean4/src/include -Ilean4/stage0/src"
+export COMMON="$COMMON -D__thread= -Dalloca=__builtin_alloca -fno-use-cxa-atexit"

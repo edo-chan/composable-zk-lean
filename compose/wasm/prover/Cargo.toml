@@ -1,0 +1,19 @@
+[package]
+license = "MIT"
+name="lean-browser-prover"
+edition="2021"
+version="0.0.0"
+[dependencies]
+risc0-binfmt = "=3.0.6"
+risc0-zkos-v1compat = "=2.2.3"
+risc0-zkvm = {version="=3.2.0",default-features=false,features=["prove","disable-dev-mode"]}
+bincode="1.3"
+
+[patch.crates-io]
+risc0-sys={path="../r0sys"}
+nvtx={path="../nvtx"}
+
+[profile.release]
+panic="abort"
+opt-level=2
+codegen-units=8

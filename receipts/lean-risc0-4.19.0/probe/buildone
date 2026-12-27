@@ -1,0 +1,6 @@
+#!/bin/bash
+source ./paths
+f=$1
+s=${f#lean4/src/}
+o=${s//\//_}
+$CXX -std=c++17 $COMMON -c "$f" -o "obj/${o%.cpp}.o" > "logs/$o.log" 2>&1 || { echo "ERROR $o"; grep -m2 'error:' "logs/$o.log"; }

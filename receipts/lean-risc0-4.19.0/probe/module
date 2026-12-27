@@ -1,0 +1,4 @@
+#!/bin/bash
+mid=$1
+cd lean4/src
+"$LEAN/bin/lean" -j 1 -c "$T/gen/$mid.c" "${mid//.//}.lean" >"$T/logs/$mid.lean.log" 2>&1 || { echo "ERROR $mid"; head -2 "$T/logs/$mid.lean.log"; exit 1; }

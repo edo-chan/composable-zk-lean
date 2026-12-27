@@ -1,0 +1,20 @@
+#!/bin/bash
+set -e
+source paths
+rm -f libprobe.a
+$AR rcs libprobe.a obj/*.o
+cat >guest/build.rs <<EOF
+fn main(){
+println!("cargo:rerun-if-changed=$T/libprobe.a");
+println!("cargo:rustc-link-arg=$T/libprobe.a");
+println!("cargo:rustc-link-arg=$($CXX -print-file-name=libstdc++.a)");
+println!("cargo:rustc-link-arg=$($CC -print-file-name=libm.a)");
+println!("cargo:rustc-link-arg=$($CC -print-file-name=libc.a)");
+println!("cargo:rustc-link-arg=$($CC -print-libgcc-file-name)");
+println!("cargo:rustc-link-arg=--error-limit=0");
+println!("cargo:rustc-link-arg=--wrap=__cxa_throw");
+println!("cargo:rustc-link-arg=-Map=$T/guest.map");
+}
+EOF
+./guestbuild >lastbuild.log 2>&1 || { grep -iE 'error:|undefined symbol|duplicate symbol' lastbuild.log | head -30; exit 1; }
+cache/debug/host-kernel

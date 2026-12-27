@@ -1,0 +1,13 @@
+--- lean4/src/Lean/Environment.lean	2026-12-24 10:44:31
++++ temp/Lean/Environment.lean	2026-12-24 10:47:13
+@@ -2189,4 +2189,10 @@
+       | _                           => max
+     | _ => max
+ 
++end Lean
++
++namespace Lean
++@[export probe_empty]
++def probeEmpty (_ : Unit) : Lean.Kernel.Environment :=
++  { constants := {}, const2ModIdx := {}, extensions := #[], extraConstNames := {}, header := {} }
+ end Lean

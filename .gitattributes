@@ -1,0 +1,7 @@
+# Patch context and generated Lean output must retain their exact whitespace.
+*.diff -whitespace
+*.patch -whitespace
+receipts/lean-risc0-4.19.0/probe/slice.c -whitespace linguist-generated=true
+receipts/lean-risc0-4.19.0/probe/LICENSE-Lean whitespace=-blank-at-eof
+LICENSE-APACHE.txt whitespace=-blank-at-eof
+compose/site/public/engine/LICENSE-Lean.txt whitespace=-blank-at-eof

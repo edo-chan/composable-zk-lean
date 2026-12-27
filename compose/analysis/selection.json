@@ -1,0 +1,13 @@
+{
+  "public": [
+    "tendstoIff", "constantLimit", "halfBound", "commonTail", "addLimit",
+    "shiftLimit", "uniqueLimit", "reciprocalLimit", "boundedOfTail",
+    "boundedOfLimit", "limitComparison", "squeezeLimit", "subsequenceLimit",
+    "monotoneLimit", "monotoneConvergesIff", "cauchyOfLimit", "limitOfCauchy",
+    "monotoneSubsequence", "bolzanoWeierstrass"
+  ],
+  "internal": [
+    "shiftedReciprocalLimit", "shiftedReciprocalIff", "alternatingBounded",
+    "alternatingDiverges", "dampedAlternationLimit", "alternatingOddLimit"
+  ]
+}

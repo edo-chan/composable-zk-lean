@@ -1,0 +1,8 @@
+[package]
+name="test-kernel"
+edition="2021"
+version="0.0.0"
+[dependencies]
+risc0-zkvm={version="=3.2.0",default-features=false,features=["std"]}
+[profile.release]
+panic="abort"

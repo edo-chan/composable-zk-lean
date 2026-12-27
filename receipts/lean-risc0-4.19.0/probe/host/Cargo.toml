@@ -1,0 +1,9 @@
+[package]
+name="host-kernel"
+edition="2021"
+version="0.0.0"
+[dependencies]
+risc0-binfmt = "=3.0.6"
+risc0-zkos-v1compat = "=2.2.3"
+risc0-zkvm = {version="=3.2.0",default-features=false,features=["std","disable-dev-mode"]}
+bincode="1.3"

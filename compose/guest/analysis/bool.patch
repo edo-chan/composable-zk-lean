@@ -1,0 +1,13 @@
+--- a/shim.cpp
++++ b/shim.cpp
+@@ -38,8 +38,8 @@
+ namespace ir {
+ object* run_boxed_kernel(environment const &, options const &, name const &, unsigned, object **) {guest_stop(16);}
+ }
+-expr mk_bool_false(){guest_stop(17);}
+-expr mk_bool_true(){guest_stop(18);}
++expr mk_bool_false(){return mk_constant(name{"Bool","false"});}
++expr mk_bool_true(){return mk_constant(name{"Bool","true"});}
+ extern "C" obj_res lean_io_eprintln(obj_arg, obj_arg) { guest_stop(19); }
+ extern "C" lean_obj_res lean_st_ref_get(b_lean_obj_arg ref,lean_obj_arg){
+     auto v=lean_to_ref(ref)->m_value;

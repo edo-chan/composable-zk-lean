@@ -1,0 +1,9 @@
+[package]
+license = "MIT"
+name="lean-issue"
+default-run="lean-issue"
+edition="2021"
+version="0.0.0"
+[dependencies]
+risc0-zkvm = {version="=3.2.0",default-features=false,features=["client","disable-dev-mode"]}
+bincode="1.3"

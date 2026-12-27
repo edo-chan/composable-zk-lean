@@ -1,0 +1,17 @@
+Lemma — composable ZK certificates for Lean theorems
+
+The MIT License in LICENSE covers the original Lemma software.
+Third-party software retains its own licenses. In particular, the Lean
+runtime support in receipts/lean-risc0-4.19.0/probe, including slice.c
+and the headers, derives from Lean 4.19.0 under Apache 2.0. The probe
+selects initializers and adds an empty environment helper. The Lean
+replay adaptation and patches keep their upstream terms. See
+LICENSE-APACHE.txt and the notices in the individual sources.
+
+This project uses Lean, Mathlib and RISC Zero. The upstream projects
+retain their respective copyrights. This license covers no independently
+submitted proofs or certificates.
+
+Lean       https://github.com/leanprover/lean4
+Mathlib    https://github.com/leanprover-community/mathlib4
+RISC Zero  https://github.com/risc0/risc0
